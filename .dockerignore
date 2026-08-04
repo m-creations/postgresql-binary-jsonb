@@ -1,0 +1,6 @@
+.git
+*.so
+*.o
+src/*.o
+Dockerfile
+.gitlab-ci.yml

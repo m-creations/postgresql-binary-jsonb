@@ -1,0 +1,54 @@
+# Builds images of the official postgres images with the extension
+# installed, one per PostgreSQL version, on a tag.
+#
+# CI variables this file needs: PIPELINE_TEMPLATES_PROJECT (project of
+# the included job template) and DOCKER_PUSH_REGISTRY.
+
+include:
+  - project: $PIPELINE_TEMPLATES_PROJECT
+    ref: main
+    file:
+      - container-template.yml
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH && $CI_COMMIT_TAG
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages: [test, package]
+
+# on a branch: compile against the current PostgreSQL only
+compile:
+  interruptible: true
+  stage: test
+  image: postgres:18.4
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends
+        build-essential postgresql-server-dev-${PG_MAJOR}
+    - make clean && make
+  rules:
+    - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+
+.postgres-image:
+  stage: package
+  extends: .build-container
+  variables:
+    CONTAINER_NAME: "$DOCKER_PUSH_REGISTRY/postgres"
+    CONTAINER_TAG: "$PG_TAG"
+    CONTAINER_BASE_IMAGE: "postgres:$PG_TAG"
+  rules:
+    - if: $CI_COMMIT_TAG
+
+postgres-image:
+  extends: .postgres-image
+  parallel:
+    matrix:
+      - PG_TAG: ["18.4", "17.10", "16.14"]
