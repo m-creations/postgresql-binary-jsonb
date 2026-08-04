@@ -1,0 +1,4 @@
+comment = 'ingest pre-built jsonb datum bytes, skipping jsonb_in text parsing'
+default_version = '0.2'
+module_pathname = '$libdir/binary_jsonb'
+relocatable = true
