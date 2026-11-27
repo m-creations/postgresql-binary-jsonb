@@ -10,7 +10,7 @@ include:
     file:
       - container-template.yml
 
-stages: [test, package]
+stages: [test, package, watch]
 
 # on a branch: compile against the current PostgreSQL only
 compile:
@@ -23,6 +23,8 @@ compile:
     - make clean && make
   rules:
     - if: $CI_COMMIT_TAG
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "schedule"
       when: never
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
     - if: $CI_COMMIT_BRANCH
@@ -42,3 +44,16 @@ postgres-image:
   parallel:
     matrix:
       - PG_TAG: ["18.4", "17.10", "16.14"]
+
+# on a schedule: fails when the parts of PostgreSQL's master branch
+# that the validation mirrors differ from upstream/snapshot/
+upstream-watch:
+  stage: watch
+  image: debian:stable-slim
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends
+        ca-certificates curl git gawk diffutils
+    - script/check-upstream.sh
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule"
+    - if: $CI_PIPELINE_SOURCE == "web"

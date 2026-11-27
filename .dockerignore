@@ -3,4 +3,7 @@
 *.o
 src/*.o
 Dockerfile
+upstream
+script
 .gitlab-ci.yml
+test

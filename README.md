@@ -27,3 +27,33 @@ make && make install        # PGXS; needs the server headers, PostgreSQL 16 or l
 
 `Dockerfile` builds an image of the official `postgres` image with the
 extension installed.
+
+## Tests
+
+```sh
+psql -d DATABASE -f test/verify.sql     # from the root of the repository
+```
+
+It compares the function with `jsonb_in` over a corpus of documents
+and checks that damaged datums are refused. `test/gen-corpus.lisp`
+makes the corpus with jaysimd, the library whose serialiser builds
+such datums.
+
+## Watching PostgreSQL
+
+The validation follows the storage format of `jsonb` and `numeric`.
+`upstream/snapshot/` holds the parts of the PostgreSQL sources that
+define it, as they were at the commit named in `upstream/COMMIT`;
+`upstream/regions.tsv` lists them. `script/check-upstream.sh` compares
+them with a branch of PostgreSQL (default `master`) and fails with the
+differences when one of them changed. The pipeline runs it on a
+schedule. After reading a change and adjusting the validation where
+needed, `script/check-upstream.sh --update` takes the new state.
+
+The files in `upstream/snapshot/` are excerpts of PostgreSQL,
+Copyright (c) 1996-2026, PostgreSQL Global Development Group, under
+the PostgreSQL licence.
+
+## Licence
+
+PostgreSQL licence; see `LICENCE`.

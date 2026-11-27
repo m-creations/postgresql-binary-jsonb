@@ -1,0 +1,11 @@
+jsonb-entry	src/include/utils/jsonb.h	range	^typedef uint32 JEntry;	^#define JB_FARRAY
+numeric-base	src/backend/utils/adt/numeric.c	range	^#define NBASE[[:space:]]+10$	^#define NBASE_SQR
+numeric-format	src/backend/utils/adt/numeric.c	range	^struct NumericShort	^#define NUMERIC_WEIGHT_MAX
+numeric-make-result	src/backend/utils/adt/numeric.c	function	make_result_safe	-
+jsonb-pad	src/backend/utils/adt/jsonb_util.c	function	padBufferToInt	-
+jsonb-array	src/backend/utils/adt/jsonb_util.c	function	convertJsonbArray	-
+jsonb-object	src/backend/utils/adt/jsonb_util.c	function	convertJsonbObject	-
+jsonb-scalar	src/backend/utils/adt/jsonb_util.c	function	convertJsonbScalar	-
+jsonb-key-order	src/backend/utils/adt/jsonb_util.c	function	lengthCompareJsonbStringValue	-
+jsonb-key-compare	src/backend/utils/adt/jsonb_util.c	function	lengthCompareJsonbString	-
+varlena-header	src/include/varatt.h	range	^#ifdef WORDS_BIGENDIAN	^#endif.*WORDS_BIGENDIAN
