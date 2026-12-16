@@ -26,7 +26,7 @@ jobs:
         # the same versions as in .gitlab-ci.yml
         pg_tag: ["18.4", "17.10", "16.14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Build
         run: |
           image="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/postgres:${{ matrix.pg_tag }}"
