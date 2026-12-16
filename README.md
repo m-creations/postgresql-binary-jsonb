@@ -1,3 +1,8 @@
+<!--
+SPDX-FileCopyrightText: © 2026 m-creations GmbH
+SPDX-License-Identifier: PostgreSQL
+-->
+
 # binary_jsonb
 
 A PostgreSQL extension that takes a `jsonb` value in its binary form.
@@ -56,4 +61,5 @@ the PostgreSQL licence.
 
 ## Licence
 
-PostgreSQL licence; see `LICENCE`.
+PostgreSQL Licence; see `LICENSES/PostgreSQL.txt`. `NOTICE` lists
+the third-party material.

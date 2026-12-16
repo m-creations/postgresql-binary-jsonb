@@ -1,3 +1,6 @@
+-- SPDX-License-Identifier: PostgreSQL
+-- SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
 \echo Use "CREATE EXTENSION binary_jsonb" to load this file. \quit
 
 -- A jsonb datum built by the client, as bytea, to jsonb after validation.

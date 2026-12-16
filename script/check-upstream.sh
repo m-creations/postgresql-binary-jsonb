@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-License-Identifier: PostgreSQL
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
 # Compares the parts of the PostgreSQL sources that binary_jsonb mirrors
 # with the copies in upstream/snapshot/. The validation in
 # src/binary_jsonb.c follows the storage format of jsonb and numeric as

@@ -1,3 +1,6 @@
+-- SPDX-License-Identifier: PostgreSQL
+-- SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
 -- Checks binary_jsonb against jsonb_in. Run from the root of the
 -- repository:
 --   psql -d DATABASE -f test/verify.sql

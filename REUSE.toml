@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: PostgreSQL
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
+version = 1
+
+# Test data and the list of watched regions
+[[annotations]]
+path = ["test/*.csv", "upstream/COMMIT", "upstream/regions.tsv"]
+SPDX-FileCopyrightText = "© 2026 m-creations GmbH"
+SPDX-License-Identifier = "PostgreSQL"
+
+# Excerpts of the PostgreSQL sources (https://www.postgresql.org/)
+[[annotations]]
+path = ["upstream/snapshot/**"]
+precedence = "override"
+SPDX-FileCopyrightText = [
+  "1996-2026 PostgreSQL Global Development Group",
+  "1994 The Regents of the University of California",
+]
+SPDX-License-Identifier = "PostgreSQL"
+
+# NOTICE quotes the copyright of third-party material; it is not its own
+[[annotations]]
+path = "NOTICE"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 m-creations GmbH"
+SPDX-License-Identifier = "PostgreSQL"

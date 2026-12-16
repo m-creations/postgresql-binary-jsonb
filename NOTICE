@@ -1,0 +1,15 @@
+binary_jsonb
+Copyright © 2026 m-creations GmbH
+
+binary_jsonb is published under the PostgreSQL Licence; its text is in
+LICENSES/PostgreSQL.txt.
+
+Third-party material in this repository, with its licence; the licence
+texts are in LICENSES/, named by their SPDX identifiers.
+
+PostgreSQL, https://www.postgresql.org/
+  Used in:   upstream/snapshot/ (excerpts of the jsonb and numeric code,
+             unchanged)
+  Copyright: Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group
+             Portions Copyright (c) 1994, The Regents of the University of California
+  Licence:   PostgreSQL

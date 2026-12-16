@@ -1,3 +1,5 @@
+;;; SPDX-License-Identifier: PostgreSQL
+;;; SPDX-FileCopyrightText: © 2026 m-creations GmbH
 ;;; Generates the corpus of test/verify.sql:
 ;;;   corpus.csv   id, JSON text, hex of the datum jaysimd serialises
 ;;;   mutants.csv  id, hex of a datum with one byte changed

@@ -2,7 +2,7 @@
  * binary_jsonb: takes a jsonb datum that a client built, as bytea,
  * and returns it as jsonb after a structural validation.
  *
- * Copyright (c) 2026, m-creations GmbH
+ * SPDX-FileCopyrightText: © 2026 m-creations GmbH
  * SPDX-License-Identifier: PostgreSQL
  */
 #include "postgres.h"

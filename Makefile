@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: PostgreSQL
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
 # PGXS build; needs the server headers of the PostgreSQL it is built for.
 EXTENSION = binary_jsonb
 MODULE_big = binary_jsonb
