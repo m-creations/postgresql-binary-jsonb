@@ -54,9 +54,11 @@ The validation follows the storage format of `jsonb` and `numeric`.
 define it, as they were at the commit named in `upstream/COMMIT`;
 `upstream/regions.tsv` lists them. `script/check-upstream.sh` compares
 them with a branch of PostgreSQL (default `master`) and fails with the
-differences when one of them changed. The pipeline runs it on a
-schedule. After reading a change and adjusting the validation where
-needed, `script/check-upstream.sh --update` takes the new state.
+differences when one of them changed. The GitLab pipeline runs it on a
+schedule, and `.github/workflows/upstream-watch.yml` daily, opening an
+issue when it fails. After reading a change and adjusting the
+validation where needed, `script/check-upstream.sh --update` takes the
+new state.
 
 The files in `upstream/snapshot/` are excerpts of PostgreSQL,
 Copyright (c) 1996-2026, PostgreSQL Global Development Group, under

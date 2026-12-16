@@ -1,0 +1,46 @@
+# Compares the parts of PostgreSQL's master branch that the validation
+# mirrors with upstream/snapshot/, daily. When they differ, the job fails
+# and opens an issue with the differences, unless one is still open.
+#
+# SPDX-License-Identifier: PostgreSQL
+# SPDX-FileCopyrightText: © 2026 m-creations GmbH
+
+name: "Upstream watch"
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with PostgreSQL master
+        # an explicit bash sets pipefail, so tee keeps the exit status
+        shell: bash
+        run: script/check-upstream.sh 2>&1 | tee "$RUNNER_TEMP/upstream.txt"
+      - name: Open an issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="PostgreSQL changed the parts that the validation mirrors"
+          open=$(gh issue list --state open --search "in:title \"$title\"" \
+                   --json title --jq "map(select(.title == \"$title\")) | length")
+          [ "$open" = 0 ] || exit 0
+          {
+            echo "\`script/check-upstream.sh\` reports a difference against PostgreSQL master"
+            echo "($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)."
+            echo "Read the change, adjust \`src/binary_jsonb.c\` where needed, then take"
+            echo "the new state with \`script/check-upstream.sh --update\`."
+            echo
+            echo '```diff'
+            head -c 60000 "$RUNNER_TEMP/upstream.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/body.md"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"
