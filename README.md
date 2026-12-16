@@ -31,7 +31,10 @@ make && make install        # PGXS; needs the server headers, PostgreSQL 16 or l
 ```
 
 `Dockerfile` builds an image of the official `postgres` image with the
-extension installed.
+extension installed. `.github/workflows/images.yml` builds one for
+each supported PostgreSQL version and runs the tests in it, on every
+push and pull request; on a tag it pushes them as
+`ghcr.io/<owner>/postgres:<PostgreSQL version>`.
 
 ## Tests
 

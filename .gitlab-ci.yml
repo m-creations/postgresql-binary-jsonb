@@ -46,6 +46,7 @@ postgres-image:
   extends: .postgres-image
   parallel:
     matrix:
+      # the same versions as in .github/workflows/images.yml
       - PG_TAG: ["18.4", "17.10", "16.14"]
 
 # on a schedule: fails when the parts of PostgreSQL's master branch
