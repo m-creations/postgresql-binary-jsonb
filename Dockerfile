@@ -3,7 +3,7 @@
 
 # Builds the extension against BASE_IMAGE and installs it into the same
 # image, so the ABI matches.
-ARG BASE_IMAGE=postgres:18
+ARG BASE_IMAGE=postgres:19
 
 FROM ${BASE_IMAGE} AS builder
 # the official postgres images set PG_MAJOR
