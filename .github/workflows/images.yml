@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         # the same versions as in .gitlab-ci.yml
-        pg_tag: ["19.0", "18.4", "17.10", "16.14"]
+        pg_tag: ["19.0", "18.7", "17.12", "16.16"]
     steps:
       - uses: actions/checkout@v5
       - name: Build

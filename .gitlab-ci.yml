@@ -47,7 +47,7 @@ postgres-image:
   parallel:
     matrix:
       # the same versions as in .github/workflows/images.yml
-      - PG_TAG: ["19.0", "18.4", "17.10", "16.14"]
+      - PG_TAG: ["19.0", "18.7", "17.12", "16.16"]
 
 # on a schedule: fails when the parts of PostgreSQL's master branch
 # that the validation mirrors differ from upstream/snapshot/
