@@ -5,3 +5,5 @@
 *.o
 *.bc
 src/*.o
+# written by pg_buildext updatecontrol from debian/control.in
+debian/control

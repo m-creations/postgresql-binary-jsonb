@@ -1,0 +1,19 @@
+Source: binary-jsonb
+Section: database
+Priority: optional
+Maintainer: m-creations GmbH <information@m-creations.com>
+Build-Depends: debhelper-compat (= 13),
+               postgresql-all <!nocheck>,
+               postgresql-server-dev-all (>= 217~)
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/m-creations/postgresql-binary-jsonb
+
+Package: postgresql-PGVERSION-binary-jsonb
+Architecture: any
+Depends: ${misc:Depends}, ${postgresql:Depends}, ${shlibs:Depends}
+Description: take jsonb values in their binary form, for PostgreSQL PGVERSION
+ The function binary_jsonb(bytea) accepts a complete jsonb datum that
+ the client built, checks its structure and returns it as jsonb; the
+ server parses no JSON text. binary_jsonb_out(jsonb) gives the stored
+ datum back as it is.

@@ -36,6 +36,12 @@ each supported PostgreSQL version and runs the tests in it, on every
 push and pull request; on a tag it pushes them as
 `ghcr.io/<owner>/postgres:<PostgreSQL version>`.
 
+`debian/` builds one package per PostgreSQL major,
+`postgresql-<major>-binary-jsonb`, against the packages of
+apt.postgresql.org (`dpkg-buildpackage -b` after
+`pg_buildext updatecontrol`). `make installcheck` runs the tests below
+against an installed extension, in a database it creates.
+
 ## Tests
 
 ```sh

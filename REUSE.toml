@@ -19,6 +19,13 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "PostgreSQL"
 
+# Debian packaging; debian/copyright quotes third-party copyright lines
+[[annotations]]
+path = ["debian/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 m-creations GmbH"
+SPDX-License-Identifier = "PostgreSQL"
+
 # NOTICE quotes the copyright of third-party material; it is not its own
 [[annotations]]
 path = "NOTICE"
